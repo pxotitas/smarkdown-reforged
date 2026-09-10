@@ -34,7 +34,12 @@ pub fn detect_tables(lines: &[String]) -> Vec<Table> {
                 }
             }
 
-            tables.push(Table { start, end: j, rows, widths });
+            tables.push(Table {
+                start,
+                end: j,
+                rows,
+                widths,
+            });
             i = j;
         } else {
             i += 1;
@@ -71,10 +76,17 @@ pub fn render_row(table: &Table, buffer_line: usize, theme: &ThemeConfig) -> Lin
     render_cells(&table.rows[data_idx], &table.widths, theme, false)
 }
 
-fn render_cells(cells: &[String], widths: &[usize], theme: &ThemeConfig, header: bool) -> Line<'static> {
+fn render_cells(
+    cells: &[String],
+    widths: &[usize],
+    theme: &ThemeConfig,
+    header: bool,
+) -> Line<'static> {
     let border = Style::default().fg(theme.quote.resolve());
     let style = if header {
-        Style::default().fg(theme.heading.resolve()).add_modifier(Modifier::BOLD)
+        Style::default()
+            .fg(theme.heading.resolve())
+            .add_modifier(Modifier::BOLD)
     } else {
         Style::default().fg(theme.fg.resolve())
     };
@@ -94,7 +106,11 @@ fn render_divider(widths: &[usize], theme: &ThemeConfig) -> Line<'static> {
     let mut spans = vec![Span::styled("├", border)];
     for (idx, width) in widths.iter().enumerate() {
         spans.push(Span::styled("─".repeat(width + 2), border));
-        let joint = if idx + 1 == widths.len() { "┤" } else { "┼" };
+        let joint = if idx + 1 == widths.len() {
+            "┤"
+        } else {
+            "┼"
+        };
         spans.push(Span::styled(joint, border));
     }
     Line::from(spans)

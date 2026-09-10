@@ -35,7 +35,11 @@ impl Buffer {
         if lines.is_empty() {
             lines.push(String::new());
         }
-        Ok(Self { lines, path: Some(path), ..Default::default() })
+        Ok(Self {
+            lines,
+            path: Some(path),
+            ..Default::default()
+        })
     }
 
     pub fn save(&mut self) -> std::io::Result<()> {
@@ -144,7 +148,10 @@ impl Buffer {
     }
 
     pub fn word_count(&self) -> usize {
-        self.lines.iter().map(|l| l.split_whitespace().count()).sum()
+        self.lines
+            .iter()
+            .map(|l| l.split_whitespace().count())
+            .sum()
     }
 
     pub fn ensure_visible(&mut self, height: usize) {
@@ -171,7 +178,8 @@ impl Buffer {
     }
 
     pub fn snapshot(&mut self) {
-        self.undo_stack.push((self.lines.clone(), self.cursor_row, self.cursor_col));
+        self.undo_stack
+            .push((self.lines.clone(), self.cursor_row, self.cursor_col));
         if self.undo_stack.len() > 200 {
             self.undo_stack.remove(0);
         }

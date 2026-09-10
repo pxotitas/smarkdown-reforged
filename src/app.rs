@@ -103,7 +103,8 @@ impl App {
 
     fn buffer_pos_at(&self, col: u16, row: u16) -> Option<(usize, usize)> {
         let area = self.editor_area;
-        if col < area.x || col >= area.x + area.width || row < area.y || row >= area.y + area.height {
+        if col < area.x || col >= area.x + area.width || row < area.y || row >= area.y + area.height
+        {
             return None;
         }
         let rel_col = col - area.x;
@@ -148,7 +149,11 @@ impl App {
             KeyCode::Char('Q') if key.modifiers.contains(KeyModifiers::SHIFT) && !ctrl => {
                 self.config.editor.word_wrap = !self.config.editor.word_wrap;
                 self.config.save();
-                let state = if self.config.editor.word_wrap { "on" } else { "off" };
+                let state = if self.config.editor.word_wrap {
+                    "on"
+                } else {
+                    "off"
+                };
                 self.set_status(format!("Word wrap: {state}"));
                 return;
             }
@@ -323,7 +328,6 @@ impl App {
         self.buffer.backspace();
     }
 
-
     fn handle_preview_key(&mut self, key: KeyEvent) {
         match key.code {
             KeyCode::Up => {
@@ -332,9 +336,7 @@ impl App {
                 }
             }
             KeyCode::Down => self.buffer.scroll += 1,
-            KeyCode::PageUp => {
-                self.buffer.scroll = self.buffer.scroll.saturating_sub(10)
-            }
+            KeyCode::PageUp => self.buffer.scroll = self.buffer.scroll.saturating_sub(10),
             KeyCode::PageDown => self.buffer.scroll += 10,
             _ => {}
         }

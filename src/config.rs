@@ -47,6 +47,14 @@ fn s(v: &str) -> ColorSpec {
     ColorSpec(v.to_string())
 }
 
+fn default_mark_fg() -> ColorSpec {
+    s("black")
+}
+
+fn default_mark_bg() -> ColorSpec {
+    s("lightyellow")
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ThemeConfig {
     pub fg: ColorSpec,
@@ -63,6 +71,10 @@ pub struct ThemeConfig {
     pub margin_line: ColorSpec,
     pub status_bar_fg: ColorSpec,
     pub status_bar_bg: ColorSpec,
+    #[serde(default = "default_mark_fg")]
+    pub mark_fg: ColorSpec,
+    #[serde(default = "default_mark_bg")]
+    pub mark_bg: ColorSpec,
 }
 
 impl Default for ThemeConfig {
@@ -82,6 +94,8 @@ impl Default for ThemeConfig {
             margin_line: s("red"),
             status_bar_fg: s("black"),
             status_bar_bg: s("cyan"),
+            mark_fg: s("black"),
+            mark_bg: s("lightyellow"),
         }
     }
 }
